@@ -4,6 +4,19 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+
+## [17.104.7-M1] - 2026-12-02
+### Fixed
+- Update event-store to 17.104.4-M1: a stream no longer gets stuck in `stream_buffer` when processing fails after an
+  event's processing has committed (for example when the database runs out of connections), and draining the buffer
+  always starts from the stream's committed position ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274))
+### Changed
+- Update parent-pom to 17.10.15-M1: the latest-interface enforcer rule compares only with releases on the same Java
+  line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
+- Update MoJ interface versions for the latest-interface enforcer rule: usersgroups 17.104.51, progression
+  17.104.321, hearing 17.104.216, sjp 17.104.199, referencedata 17.104.149
+
+## [17.104.6] - 2026-11-03
 ### Fixed
 - feature-control: a failed fetch from Azure App Configuration no longer looks like "no features", which silently
   disabled every feature ([PEG-3655](https://hmcts.atlassian.net/browse/PEG-3655)):
