@@ -5,7 +5,7 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 
 ## [Unreleased]
 
-## [25.104.8-M1] - 2026-12-04
+## [25.104.8] - 2026-12-14
 ### Security
 - Updated framework to 25.104.8, which brings guava 33.8.0-jre
   ([CVE-2026-102554](https://www.cve.org/CVERecord?id=CVE-2026-102554)) and org.json 20260814
@@ -13,17 +13,21 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
   ([PEG-3763](https://hmcts.atlassian.net/browse/PEG-3763))
 
 ### Changed
-- Updated the parent `cpp-platform-maven-parent-pom` to 25.104.7-M1, whose latest-version enforcer rules compare only
+- Updated the parent `cpp-platform-maven-parent-pom` to 25.104.7, whose latest-version enforcer rules compare only
   with releases on the same Java line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
-- Updated common-bom to 25.104.7-M1, which brings the Jakarta SAAJ and JAX-WS versions that CXF 4 needs
+- Updated common-bom to 25.104.7, which brings the Jakarta SAAJ and JAX-WS versions that CXF 4 needs
   ([PEG-3749](https://hmcts.atlassian.net/browse/PEG-3749)), file-service to 25.104.5 and framework-libraries to
   25.104.7
 - Updated the interface versions checked by the latest-version enforcer: usersgroups 25.104.52, progression 17.104.321,
   hearing 17.104.216, sjp 17.104.199 and referencedata 17.104.149
 
 ### Fixed
-- Updated event-store to 25.104.8-M1, which fixes streams getting stuck in `stream_buffer` when an event is redelivered
+- Updated event-store to 25.104.8, which fixes streams getting stuck in `stream_buffer` when an event is redelivered
   after it has been processed ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274))
+- activiti-embedded-rest: Activiti timers that are already due now fire straight away instead of about 5 seconds late.
+  Activiti told its job executor about a new job when an engine command that joined a container transaction finished,
+  before that transaction had committed, so the job executor could not see the job yet and waited for its next 5 second
+  poll. Listeners for a committed transaction now run once the transaction has really committed
 
 ## [25.104.7] - 2026-11-09
 ### Added

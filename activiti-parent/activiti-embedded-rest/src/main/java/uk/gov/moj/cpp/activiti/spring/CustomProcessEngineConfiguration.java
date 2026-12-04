@@ -6,9 +6,15 @@ import org.activiti.spring.autodeployment.AutoDeploymentStrategy;
 /**
  * Custom version of the standard Activiti process engine configuration for Spring.
  *
- * It adds a new auto deployment strategy for correctly identifying duplicate workflow definitions.
+ * It adds a new auto deployment strategy for correctly identifying duplicate workflow definitions, and runs
+ * listeners for a committed transaction after the commit (see {@link CommittedListenerSpringTransactionContext}).
  */
 public class CustomProcessEngineConfiguration extends SpringProcessEngineConfiguration {
+
+    @Override
+    protected void initTransactionContextFactory() {
+        transactionContextFactory = new CommittedListenerSpringTransactionContextFactory(transactionManager, transactionSynchronizationAdapterOrder);
+    }
 
     @Override
     protected AutoDeploymentStrategy getAutoDeploymentStrategy(String mode) {
