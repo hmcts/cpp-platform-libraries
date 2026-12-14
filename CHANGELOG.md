@@ -15,8 +15,8 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
   before that transaction had committed, so the job executor could not see the job yet and waited for its next 5 second
   poll. Listeners for a committed transaction now run once the transaction has really committed
 ### Changed
-- Update parent-pom to 17.10.15: the latest-interface enforcer rule compares only with releases on the same Java
-  line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
+- Update parent-pom to 17.104.7 (Java 17 parent-pom versions now follow the 17.104.x numbering): the latest-interface
+  enforcer rule compares only with releases on the same Java line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
 - Update MoJ interface versions for the latest-interface enforcer rule: usersgroups 17.104.51, progression
   17.104.321, hearing 17.104.216, sjp 17.104.199, referencedata 17.104.149
 
