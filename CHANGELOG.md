@@ -7,7 +7,7 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 
 ## [25.104.8] - 2026-12-14
 ### Security
-- Updated framework to 25.104.8, which brings guava 33.8.0-jre
+- Updated framework to 25.104.9, which brings guava 33.8.0-jre
   ([CVE-2026-102554](https://www.cve.org/CVERecord?id=CVE-2026-102554)) and org.json 20260814
   ([CVE-2026-59171](https://www.cve.org/CVERecord?id=CVE-2026-59171))
   ([PEG-3763](https://hmcts.atlassian.net/browse/PEG-3763))
@@ -16,8 +16,10 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 - Updated the parent `cpp-platform-maven-parent-pom` to 25.104.7, whose latest-version enforcer rules compare only
   with releases on the same Java line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
 - Updated common-bom to 25.104.7, which brings the Jakarta SAAJ and JAX-WS versions that CXF 4 needs
-  ([PEG-3749](https://hmcts.atlassian.net/browse/PEG-3749)), file-service to 25.104.5 and framework-libraries to
-  25.104.7
+  ([PEG-3749](https://hmcts.atlassian.net/browse/PEG-3749)), file-service to 25.104.6 and framework-libraries to
+  25.104.8
+- framework 25.104.9 can export Micrometer metrics over OTLP to an OpenTelemetry collector, off by default
+  ([PEG-3740](https://hmcts.atlassian.net/browse/PEG-3740))
 - Updated the interface versions checked by the latest-version enforcer: usersgroups 25.104.52, progression 17.104.321,
   hearing 17.104.216, sjp 17.104.199 and referencedata 17.104.149
 
