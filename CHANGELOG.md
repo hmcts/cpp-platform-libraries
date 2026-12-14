@@ -5,13 +5,17 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 
 ## [Unreleased]
 
-## [17.104.7-M1] - 2026-12-02
+## [17.104.7] - 2026-12-14
 ### Fixed
-- Update event-store to 17.104.4-M1: a stream no longer gets stuck in `stream_buffer` when processing fails after an
+- Update event-store to 17.104.4: a stream no longer gets stuck in `stream_buffer` when processing fails after an
   event's processing has committed (for example when the database runs out of connections), and draining the buffer
   always starts from the stream's committed position ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274))
+- activiti-embedded-rest: Activiti timers that are already due now fire straight away instead of about 5 seconds late.
+  Activiti told its job executor about a new job when an engine command that joined a container transaction finished,
+  before that transaction had committed, so the job executor could not see the job yet and waited for its next 5 second
+  poll. Listeners for a committed transaction now run once the transaction has really committed
 ### Changed
-- Update parent-pom to 17.10.15-M1: the latest-interface enforcer rule compares only with releases on the same Java
+- Update parent-pom to 17.10.15: the latest-interface enforcer rule compares only with releases on the same Java
   line ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
 - Update MoJ interface versions for the latest-interface enforcer rule: usersgroups 17.104.51, progression
   17.104.321, hearing 17.104.216, sjp 17.104.199, referencedata 17.104.149
