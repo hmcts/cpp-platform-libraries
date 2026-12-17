@@ -45,8 +45,8 @@
 
         <!-- Framework versions -->
         <framework-libraries.version>17.104.0</framework-libraries.version>
-        <framework.version>17.104.1</framework.version>
-        <event-store.version>17.104.4</event-store.version>
+        <framework.version>17.104.2</framework.version>
+        <event-store.version>17.104.5</event-store.version>
 
         <cpp.framework.version>${framework.version}</cpp.framework.version>
 

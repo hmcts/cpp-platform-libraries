@@ -5,6 +5,13 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 
 ## [Unreleased]
 
+## [17.104.8] - 2026-12-17
+### Fixed
+- Update framework to 17.104.2 and event-store to 17.104.5: event listeners no longer lose viewstore updates when two
+  JMS deliveries take turns draining the same stream. The framework's `EntityManagerFlushInterceptor` now clears the
+  request-scoped EntityManager after every event, so a delivery no longer writes back entities it cached before another
+  delivery changed them ([PEG-3778](https://hmcts.atlassian.net/browse/PEG-3778))
+
 ## [17.104.7] - 2026-12-14
 ### Fixed
 - Update event-store to 17.104.4: a stream no longer gets stuck in `stream_buffer` when processing fails after an
